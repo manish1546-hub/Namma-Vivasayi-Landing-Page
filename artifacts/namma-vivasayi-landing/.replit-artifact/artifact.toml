@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Namma Vivasayi Landing Page"
+description = "A premium, responsive landing page for the Namma Vivasayi farm-direct vegetable delivery app, designed to drive Google Play downloads with brand-led storytelling, feature highlights, QR support, and polished motion."
+version = "1.0.0"
+id = "artifacts/namma-vivasayi-landing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19627
+
+[services.development]
+run = "pnpm --filter @workspace/namma-vivasayi-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/namma-vivasayi-landing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/namma-vivasayi-landing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19627"
+BASE_PATH = "/"
